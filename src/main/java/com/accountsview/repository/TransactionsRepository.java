@@ -27,6 +27,7 @@ public interface TransactionsRepository extends JpaRepository<Transactions, Inte
 	List<Transactions> findAll();
 
 	@Query("select t from Transactions t where t.account.accountNumber=:accountNumber")
+	//@Query("select t from Transactions t, Accounts a where t.account.accountNumber=a.accountNumber and t.account.accountNumber=:accountNumber")
 	List<Transactions> findAllTransactionsByAccountId(@Param("accountNumber") Integer accountNumber);
 
 }

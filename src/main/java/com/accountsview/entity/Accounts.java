@@ -86,7 +86,7 @@ public class Accounts {
 		this.openingAvailableBalance = openingAvailableBalance;
 	}
 
-	protected Accounts() {
+	public Accounts() {
 	}
 
 	public Accounts(Integer accountNumber,
