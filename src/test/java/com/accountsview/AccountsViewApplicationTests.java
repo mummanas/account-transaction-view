@@ -52,9 +52,8 @@ public class AccountsViewApplicationTests {
 	@Test
 	public void testSave() {
 		double amt = 10.0;
-		List<Transactions> transactions = null;
-		Accounts newAccount = accountRepository.save(
-				new Accounts(1, "Account1", AppConstants.CURRENT, new Date(), AppConstants.INR, amt, transactions));
+		Accounts newAccount = accountRepository
+				.save(new Accounts(1, "Account1", AppConstants.CURRENT, new Date(), AppConstants.INR, amt));
 		Optional<Accounts> searchedAccount = accountRepository.findById(1);
 		assertThat(newAccount.getAccountNumber() == searchedAccount.get().getAccountNumber());
 	}
@@ -78,5 +77,4 @@ public class AccountsViewApplicationTests {
 		Optional<Transactions> transactions = transactionsRepository.findById(101);
 		assertThat(transactions.get().getAccount().getAccountNumber() == 100001);
 	}
-
 }

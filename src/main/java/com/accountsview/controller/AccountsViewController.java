@@ -36,7 +36,7 @@ public class AccountsViewController {
 	// to retrieve all the accounts details
 	@GetMapping()
 	public List<Accounts> retrieveAllAccounts() {
-		return accountsService.getAccounts();
+		return accountsService.getAccountsDetails();
 	}
 
 	// to retrieve retrieveAccount based on an account

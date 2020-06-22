@@ -27,7 +27,11 @@ public class AccountsService {
 
 	public List<Accounts> getAccounts() {
 		return accountRepository.findAll();
+	}
 
+	public List<Accounts> getAccountsDetails() {
+		List<Accounts> accounts = accountRepository.findAll();
+		return accounts;
 	}
 
 	public Optional<Accounts> getAccountById(int accountNumber) {

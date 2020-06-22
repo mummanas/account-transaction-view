@@ -6,6 +6,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.accountsview.entity.Transactions;
@@ -23,4 +25,8 @@ public interface TransactionsRepository extends JpaRepository<Transactions, Inte
 	@Override
 	@EntityGraph(attributePaths = { "account" })
 	List<Transactions> findAll();
+
+	@Query("select t from Transactions t where t.account.accountNumber=:accountNumber")
+	List<Transactions> findAllTransactionsByAccountId(@Param("accountNumber") Integer accountNumber);
+
 }

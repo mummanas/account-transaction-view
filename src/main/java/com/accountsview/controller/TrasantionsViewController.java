@@ -1,5 +1,6 @@
 package com.accountsview.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,7 +13,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.accountsview.dto.AccountTransactionsDTO;
+import com.accountsview.entity.Accounts;
 import com.accountsview.entity.Transactions;
+import com.accountsview.service.AccountsService;
 import com.accountsview.service.TransactionsService;
 
 import io.swagger.annotations.Api;
@@ -33,6 +37,9 @@ public class TrasantionsViewController {
 	@Autowired
 	private TransactionsService transactionsService;
 
+	@Autowired
+	private AccountsService accountsService;
+
 	// to retrieve all the transactions details
 	@GetMapping()
 	public List<Transactions> retrieveAllTransactions() {
@@ -46,4 +53,19 @@ public class TrasantionsViewController {
 		return transaction;
 	}
 
+	// to retrieve account and transactions based on a account number id
+	@GetMapping(path = "/account/{accountNumber}")
+	private AccountTransactionsDTO retrieveTrsactions(@PathVariable int accountNumber) {
+		AccountTransactionsDTO accountTransactions = new AccountTransactionsDTO();
+		List<Transactions> transactions = new ArrayList<Transactions>();
+		Optional<Accounts> account = accountsService.getAccountById(accountNumber);
+		if (account.isPresent()) {
+			accountTransactions.setAccount(account);
+			transactions = transactionsService.findAllTransactionsByAccountId(accountNumber);
+			if (transactions != null) {
+				accountTransactions.setTransactions(transactions);
+			}
+		}
+		return accountTransactions;
+	}
 }
