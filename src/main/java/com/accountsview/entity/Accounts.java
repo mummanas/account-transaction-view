@@ -27,7 +27,7 @@ import io.swagger.annotations.ApiModel;
 public class Accounts {
 
 	@Id
-	@GeneratedValue(strategy=GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer accountNumber;
 
 	@Size(min = 5, message = "Account Name must have at least 5 characters.")
@@ -41,7 +41,7 @@ public class Accounts {
 
 	private double openingAvailableBalance;
 
-	@OneToMany(mappedBy = "account",fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "account", fetch = FetchType.LAZY)
 	private List<Transactions> transactions;
 
 	public int getAccountNumber() {

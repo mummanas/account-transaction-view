@@ -25,7 +25,7 @@ import io.swagger.annotations.ApiModel;
 public class Transactions {
 
 	@Id
-	@GeneratedValue(strategy=GenerationType.AUTO)
+	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Integer id;
 
 	@ManyToOne(fetch = FetchType.LAZY)

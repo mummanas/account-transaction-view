@@ -2,6 +2,8 @@ package com.accountsview.repository;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -14,6 +16,8 @@ import com.accountsview.entity.Transactions;
  */
 @Repository
 public interface TransactionsRepository extends JpaRepository<Transactions, Integer> {
+
+	Logger logger = LoggerFactory.getLogger("TransactionsRepository.class");
 
 	// to handle n+1 issue
 	@Override

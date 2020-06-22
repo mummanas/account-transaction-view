@@ -3,6 +3,8 @@ package com.accountsview.controller;
 import java.util.List;
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,40 +13,37 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.accountsview.entity.Accounts;
-import com.accountsview.exception.NoAccountsException;
-import com.accountsview.repository.AccountsRepository;
+import com.accountsview.service.AccountsService;
 
 import io.swagger.annotations.Api;
 
 /*
- * Accountsview Controller
+ * AccountsView Controller
  * @ author Srinivasa
  */
 
-
-@Api(value = "Accountsview Controller")
+@Api(value = "AccountsView Controller")
 @CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/accountsview/accounts")
-public class AccountsviewController {
+public class AccountsViewController {
+
+	Logger logger = LoggerFactory.getLogger("AccountsViewController.class");
 
 	@Autowired
-	private AccountsRepository accountRepository;
+	private AccountsService accountsService;
 
-	// to retrieve all the account details
+	// to retrieve all the accounts details
 	@GetMapping()
 	public List<Accounts> retrieveAllAccounts() {
-		return accountRepository.findAll();
+		return accountsService.getAccounts();
 	}
 
-	// to retrieve all transactions details for a specific account
+	// to retrieve retrieveAccount based on an account
 	@GetMapping(path = "/{accountNumber}")
-	public Optional<Accounts> retrieveAccount(@PathVariable int accountNumber) {
-		Optional<Accounts> account = accountRepository.findById(accountNumber);
-		if (!account.isPresent()) {
-			throw new NoAccountsException("accountNumber: " + accountNumber);
-		}
-		return account; 
+	private Optional<Accounts> retrieveAccount(@PathVariable int accountNumber) {
+		Optional<Accounts> account = accountsService.getAccountById(accountNumber);
+		return account;
 	}
 
 }

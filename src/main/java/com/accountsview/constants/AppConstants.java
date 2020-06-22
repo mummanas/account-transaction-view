@@ -6,8 +6,8 @@ package com.accountsview.constants;
  */
 public class AppConstants {
 
-	public static final String SAVINGS = "Savings"; 
-	public static final String CURRENT = "Current"; 
+	public static final String SAVINGS = "Savings";
+	public static final String CURRENT = "Current";
 	public static final String INR = "INR";
 	public static final String USD = "USD";
 	public static final String DEBIT = "Debit";

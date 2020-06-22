@@ -1,5 +1,7 @@
 package com.accountsview;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Configuration;
 
 import springfox.documentation.builders.ApiInfoBuilder;
@@ -16,6 +18,7 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 @EnableSwagger2
 public class SwaggerConfig {
 
+	Logger logger = LoggerFactory.getLogger("SwaggerConfig.class");
 	public static final Contact DEFAULT_CONTACT = new Contact("Accounts View Team", "v2/api-docs",
 			"user@accoutnsview.com");
 

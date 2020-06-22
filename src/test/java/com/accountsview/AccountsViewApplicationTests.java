@@ -8,6 +8,8 @@ import java.util.Optional;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -26,6 +28,8 @@ import com.accountsview.repository.TransactionsRepository;
 @RunWith(SpringRunner.class)
 @DataJpaTest
 public class AccountsViewApplicationTests {
+
+	Logger logger = LoggerFactory.getLogger("AccountsViewApplicationTests.class");
 
 	@Autowired
 	private AccountsRepository accountRepository;
@@ -49,8 +53,8 @@ public class AccountsViewApplicationTests {
 	public void testSave() {
 		double amt = 10.0;
 		List<Transactions> transactions = null;
-		Accounts newAccount = accountRepository.save(new Accounts(1, "Account1", AppConstants.CURRENT,
-				new Date(), AppConstants.INR, amt, transactions));
+		Accounts newAccount = accountRepository.save(
+				new Accounts(1, "Account1", AppConstants.CURRENT, new Date(), AppConstants.INR, amt, transactions));
 		Optional<Accounts> searchedAccount = accountRepository.findById(1);
 		assertThat(newAccount.getAccountNumber() == searchedAccount.get().getAccountNumber());
 	}
